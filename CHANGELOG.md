@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- Added GitHub Pages deployment workflow for the static frontend, including locked installation, tests and production build.
+
+- Added a guided Nexus vPC build, initialization and traffic simulator with three troubleshooting cases and peer-specific command output.
+
+- Added separate EVPN Route Learning and VXLAN Traffic Flow traces on the shared Single Site diagram, plus a two-site Border Gateway and DCI lab comparing local and cross-site forwarding.
+
+- Added Data Center Networking with a leaf–spine overview, Logical and Physical Views, vPC/VSS/HSRP failure timelines, and VXLAN/EVPN learning, encapsulation, and failure scenarios.
+
+- Added Switching & VLANs under Enterprise Networking, with a three-switch 802.1Q Frame Path lab, allowed-VLAN failure comparison, and a small SVI-based Inter-VLAN Routing lesson.
+
+- Added a BGP Failover timeline for eBGP and iBGP session outages with physical links up, route and packet diagrams, before/after forwarding comparisons, and recovery.
+
+- Extended Routing & Route Policy with an EIGRP DUAL lesson, Cisco BGP Best Path scenarios, bidirectional protocol-pair Redistribution and Route-map labs, and longest-prefix/return-path troubleshooting.
+
+- Added Routing & Route Policy under Enterprise Networking with Static Routing and OSPF, step-by-step Route Learning and Packet Path, and before/after comparisons for a single link failure.
+
 - Added Call Flow Mapping for all nine inbound-call steps, with VM and host placement, missing-placement labels, and participant highlighting in architecture views.
 
 - Added tool-guided practice for historical report failures, Agent Config access, and missing Finesse gadgets. Existing outage exercises also use per-tool simulated checks.

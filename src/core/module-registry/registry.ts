@@ -12,6 +12,7 @@ export interface ModuleMetadata {
   readonly description: string
   readonly release: string
   readonly referenceDesign: string
+  readonly workspace?: 'routing-lab' | 'switching-lab' | 'data-center-lab'
 }
 
 export interface ModuleDefinition {

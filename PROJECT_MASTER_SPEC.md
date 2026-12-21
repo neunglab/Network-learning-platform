@@ -2,10 +2,10 @@
 
 # Interactive Network Knowledge Transfer Platform
 
-**Version:** 1.0  
-**Initial Module:** Cisco UCCE  
-**Current Phase:** Frontend-Only Prototype  
-**Authorized Milestone:** Milestone 1  
+**Version:** 1.1\
+**Initial Module:** Cisco UCCE\
+**Current Phase:** Frontend-Only Prototype\
+**Implemented Scope:** Milestones 1–3 and the Milestone 4 Routing, Switching and Data Center labs\
 **Development Environment:** macOS
 
 ---
@@ -152,7 +152,7 @@ The platform will be developed incrementally.
 
 ## Phase 1 — Frontend-Only Educational Prototype
 
-### Milestone 1 — Current Authorized Scope
+### Milestone 1 — Platform and Cisco UCCE Architecture
 
 - Platform foundation.
 - Application layout.
@@ -168,7 +168,7 @@ The platform will be developed incrementally.
 - Basic communication relationship visualization.
 - Technical reference documentation.
 
-### Milestone 2 — Future
+### Milestone 2 — Cisco UCCE Call Flow
 
 - Call Flow Animation.
 - Communication Flow Animation.
@@ -176,7 +176,7 @@ The platform will be developed incrementally.
 - Simulation state engine.
 - Signaling, routing control, and media visualization.
 
-### Milestone 3 — Future
+### Milestone 3 — Cisco UCCE Failure Simulation
 
 - Failure Simulation.
 - Dependency impact analysis.
@@ -184,8 +184,14 @@ The platform will be developed incrementally.
 - Recovery scenarios.
 - Troubleshooting guidance.
 
-### Milestone 4 — Future
+### Milestone 4 — Additional Technology Modules
 
+- Implemented initial module under Enterprise Networking: Routing & Route Policy with Static Routing and OSPF on a shared IPv4 topology.
+- Compare Route Learning and Packet Path step by step, and compare normal state with one selected link down.
+- Routing & Route Policy also implements an EIGRP DUAL lesson, selected Cisco BGP best-path comparisons, redistribution with route-map filtering between OSPF/EIGRP and BGP/OSPF, and longest-prefix and return-path troubleshooting.
+- Switching & VLANs uses three switches and three PCs to illustrate Access Ports, 802.1Q trunks, an allowed-VLAN failure, and the SVI forwarding path between VLANs 10 and 20.
+- BGP Failover models eBGP and iBGP session loss on a four-router topology with physical links still up. Route Learning and Packet Path share a timeline from healthy state through failover and recovery.
+- Data Center Networking teaches leaf–spine topology, Nexus 9000 vPC, Catalyst VSS, HSRP, and VXLAN/EVPN with Logical and Physical diagrams and step-by-step traffic. VXLAN/EVPN separates route learning from forwarding in Single Site and compares local and cross-site traffic across the Border Gateways in Multi-Site. The Nexus vPC simulator covers construction, initialization, sample forwarding and guided diagnosis of keepalive, VLAN consistency and peer-link outages.
 - Additional networking technology modules.
 - Cross-module comparisons.
 - Learning Mode.
@@ -203,17 +209,17 @@ The platform will be developed incrementally.
 - Content management.
 - Database.
 - Docker deployment.
-- Optional cloud hosting.
+- Optional backend cloud hosting.
 
-**Only Milestone 1 is authorized for implementation now.**
+The implemented UCCE lessons cover one nine-step inbound call with Logical and Physical Mapping, six single-service failure timelines with call-phase impact, and symptom-led troubleshooting with simulated tool results. Routing & Route Policy, Switching & VLANs, and Data Center Networking are the authorized Milestone 4 modules.
 
-All other features are future requirements.
+Static frontend publishing via GitHub Pages is authorized, with a workflow that tests and builds the application before publishing.
 
 Do not implement future milestones without explicit authorization.
 
 ---
 
-# 6. Future Technology Categories
+# 6. Technology Categories
 
 Design the platform to support independently developed technology modules.
 
@@ -313,7 +319,7 @@ Design the platform to support independently developed technology modules.
 
 These categories define the future direction of the platform.
 
-Do not implement additional technology modules during Milestone 1.
+Routing & Route Policy, Switching & VLANs, and Data Center Networking belong under Enterprise Networking.
 
 ---
 
@@ -714,17 +720,17 @@ Possible communication categories include:
 - Management.
 - Media.
 
-Do not implement animated call flow during Milestone 1.
+Animated inbound call flow is covered in Milestone 2.
 
 Do not display unsupported or invented protocol details.
 
 ---
 
-# 15. Future Call Flow Animation — Do Not Implement Yet
+# 15. Call Flow Animation
 
-The architecture must support future interactive call-flow animation.
+The implemented inbound lesson follows nine steps from SIP ingress through IVR to an Agent. Call Flow Mapping traces each step to its Logical and Physical participants.
 
-Future scenarios may include:
+The lesson covers:
 
 - Incoming customer call.
 - CVP communication.
@@ -735,21 +741,23 @@ Future scenarios may include:
 - Agent notification.
 - Call connection.
 
-Future visualization must distinguish:
+The visualization distinguishes:
 
 - Call signaling.
 - Routing control.
 - Media flow.
 - Application communication.
 
-Future controls should include:
+The playback controls include:
 
 - Play.
-- Pause.
+- Stop at the current step.
 - Next step.
 - Previous step.
-- Reset.
-- Adjustable speed.
+- Restart.
+- Direct step selection.
+
+Adjustable playback speed remains future scope.
 
 Each step must include a technical explanation.
 
@@ -759,15 +767,12 @@ Do not imply that voice media necessarily passes through Router, Logger, or othe
 
 ---
 
-# 16. Future Failure Simulation — Do Not Implement Yet
+# 16. Failure Simulation
 
-Reserve architecture boundaries for future failure simulation.
+The implemented lab covers single failures of Router A, Logger A, Agent PG A, VRU PG A, HDS A and CUIC A. The timeline compares the healthy state, the outage, failover and recovery for new, IVR or queued, and connected calls. The symptom-led practice also covers report failures, Agent Config changes and missing Finesse gadgets.
 
 Future scenarios may include:
 
-- Router process failure.
-- Logger process failure.
-- Peripheral Gateway failure.
 - Rogger VM failure.
 - CVP failure.
 - CUCM failure.
@@ -1024,7 +1029,7 @@ Local Topology and Learning Data
 
 Do not introduce an actual backend during Milestone 1.
 
-Do not implement authentication, databases, Docker, or cloud deployment yet.
+Authentication, databases, Docker and backend cloud deployment remain future scope. Static frontend publishing via GitHub Pages is authorized.
 
 Do not assume that client-side JavaScript or TypeScript logic is protected from browser inspection.
 
@@ -1210,9 +1215,9 @@ Do not claim tests passed unless they were actually executed successfully.
 
 # 27. Authorized Implementation Scope
 
-## Milestone 1 — Implement Now
+## Milestone 1 — Foundation Scope
 
-Implement:
+The foundation includes:
 
 - React + TypeScript + Vite foundation.
 - Application shell.
@@ -1238,16 +1243,14 @@ Implement:
 
 Do not implement:
 
-- Call Flow Animation.
-- Failure Simulation.
-- Complete Simulation Engine.
-- Additional technology modules.
+- A complete generic simulation engine.
+- Additional technology modules beyond the authorized Milestone 4 labs.
 - Backend services.
 - Database.
 - Authentication.
 - User management.
 - Learning progress tracking.
-- Cloud deployment.
+- Backend cloud deployment.
 - Docker deployment.
 - Production network integrations.
 - SSH connectivity.
@@ -1409,9 +1412,7 @@ Do not claim production readiness.
 
 # 31. Execution Authorization
 
-The project vision, technology stack, and Milestone 1 scope are approved.
-
-You are authorized to start implementation immediately.
+The approved frontend scope includes the Cisco UCCE architecture, inbound Call Flow and Mapping, Failure Simulation and troubleshooting practice, and the Routing & Route Policy, Switching & VLANs, and Data Center Networking lessons described in Milestone 4.
 
 Do not stop after presenting an architecture proposal.
 
@@ -1425,8 +1426,4 @@ Save this specification as PROJECT_MASTER_SPEC.md.
 
 Create AGENTS.md to preserve permanent project development instructions.
 
-Implement only Milestone 1.
-
 Validate the implementation and synchronize documentation before completion.
-
-**Start implementation now.**

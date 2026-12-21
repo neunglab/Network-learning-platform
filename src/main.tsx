@@ -3,6 +3,9 @@ import { App } from './app/App'
 import { createModuleRegistry } from './core/module-registry/registry'
 import { createLocalModuleRepository } from './core/data-access/modules'
 import { ciscoUcce } from './modules/cisco-ucce'
+import { routingPolicy } from './modules/routing-policy'
+import { switchingVlans } from './modules/switching-vlans'
+import { dataCenter } from './modules/data-center'
 import './shared/styles.css'
 
 const root = createRoot(document.getElementById('root')!)
@@ -10,6 +13,9 @@ const root = createRoot(document.getElementById('root')!)
 async function start() {
   const registry = createModuleRegistry()
   registry.register(ciscoUcce)
+  registry.register(routingPolicy)
+  registry.register(switchingVlans)
+  registry.register(dataCenter)
   const repository = createLocalModuleRepository(registry)
   const modules = await repository.list()
   const first = modules[0] && await repository.load(modules[0].id)

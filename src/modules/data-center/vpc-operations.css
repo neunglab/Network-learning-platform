@@ -1,0 +1,9 @@
+.vpc-operations .vpc-figure-head { padding-bottom: 0; }
+.vpc-figure-head .view-tabs { margin-bottom: 10px; }
+.vpc-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 12px 0; }
+.vpc-controls label { display: grid; gap: 4px; max-width: 100%; color: var(--soft); font-size: .94em; }
+.vpc-controls select { max-width: 100%; padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; }
+.vpc-operations pre { max-width: 100%; overflow-x: auto; margin: 10px 0; padding: 12px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; }
+.vpc-operations .routing-trace h3 { margin-top: 8px; }
+.vpc-state { margin-top: 10px; text-align: start; }
+.vpc-state th { text-align: start; padding-inline-end: 10px; }

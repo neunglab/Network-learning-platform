@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { ModuleRepository } from '../core/data-access/modules'
 import type { ModuleDefinition, ModuleMetadata } from '../core/module-registry/registry'
 import { highlightCallStep, mapCallStep } from '../core/topology/call-flow-mapping'
@@ -6,6 +6,7 @@ import { createGraph } from '../core/topology/graph'
 import type { ViewId } from '../core/topology/types'
 import { Diagram } from '../core/visualization/Diagram'
 import { Icon } from '../shared/Icon'
+import { RoutingLab } from '../modules/routing-policy/RoutingLab'
 import { CallFlow } from './CallFlow'
 import { CallFlowMapping, MappingTracePanel } from './CallFlowMapping'
 import { FailureLab } from './FailureLab'
@@ -15,12 +16,20 @@ import { FontSizePicker } from './FontSizePicker'
 import { fontSizeStorageKey, initialFontSize, initialSidebarHidden, sidebarStorageKey } from './preferences'
 import { initialLanguage, labels, languageStorageKey } from './language'
 
+const SwitchingLab = lazy(() => import('../modules/switching-vlans/SwitchingLab'))
+const DataCenterLab = lazy(() => import('../modules/data-center/DataCenterLab'))
+
 type Page = 'dashboard' | 'components' | 'architecture' | 'about'
 type Theme = 'light' | 'dark'
 
 const pages: Record<Page, string> = {
   dashboard: 'Dashboard', components: 'Component Overview', architecture: 'Architecture Views', about: 'About',
 }
+const workspaceLabels = {
+  'routing-lab': { icon: 'route', title: 'Routing Lab', link: 'Open Routing Lab', version: 'IPv4 · Routing & Redistribution' },
+  'switching-lab': { icon: 'network', title: 'Switching Lab', link: 'Open Switching Lab', version: 'Ethernet · VLAN & Trunk Lab' },
+  'data-center-lab': { icon: 'server', title: 'Data Center Lab', link: 'Open Data Center Lab', version: 'Fabric · High Availability' },
+} as const
 const viewIcons = { logical: 'diagram', deployment: 'layers', physical: 'server' } as const
 
 function initialTheme(): Theme {
@@ -58,12 +67,13 @@ function Sidebar({ modules, module, page, onPage, onModule, open }: {
             <h2>{category}</h2>
             {modules.filter(item => item.category === category).map(item => (
               <div key={item.id}>
-                <button className="module-link" onClick={() => onModule(item.id)}>
-                  <span className="module-icon"><Icon name="headset" size={15} /></span>
+                <button className="module-link" onClick={() => onModule(item.id)}
+                  aria-current={item.workspace && item.id === module.metadata.id && page === 'architecture' ? 'page' : undefined}>
+                  <span className="module-icon"><Icon name={item.workspace ? workspaceLabels[item.workspace].icon : 'headset'} size={15} /></span>
                   <span>{item.name}</span>
-                  <Icon name="chevron" size={14} className="module-arrow" />
+                  {!item.workspace && <Icon name="chevron" size={14} className="module-arrow" />}
                 </button>
-                {item.id === module.metadata.id && (
+                {item.id === module.metadata.id && !item.workspace && (
                   <div className="module-navigation">
                     <button className={`sidebar-link ${page === 'components' ? 'active' : ''}`} aria-current={page === 'components' ? 'page' : undefined} onClick={() => onPage('components')}>
                       <Icon name="book" size={16} /> Component Overview
@@ -84,7 +94,7 @@ function Sidebar({ modules, module, page, onPage, onModule, open }: {
           <Icon name="info" size={17} /> About this project
         </button>
         <div className="sidebar-divider" />
-        <span className="version"><span /> {module.failureLab ? 'Milestone 3 · Failure Simulation' : module.callScenario ? 'Milestone 2 · Call Flow' : 'Milestone 1 · v0.1.0'}</span>
+        <span className="version"><span /> {module.metadata.workspace ? workspaceLabels[module.metadata.workspace].version : module.failureLab ? 'Milestone 3 · Failure Simulation' : module.callScenario ? 'Milestone 2 · Call Flow' : 'Milestone 1 · v0.1.0'}</span>
       </div>
     </aside>
   )
@@ -287,7 +297,7 @@ export function App({ repository, modules, initialModule }: {
             {(page === 'architecture' || page === 'components') && (
               <><button onClick={() => go('architecture')}>{metadata.name}</button><Icon name="chevron" size={13} /></>
             )}
-            <span aria-current="page">{pages[page]}</span>
+            <span aria-current="page">{page === 'architecture' && metadata.workspace ? workspaceLabels[metadata.workspace].title : pages[page]}</span>
           </div>
           <div className="topbar-actions">
             <div className="language-picker" role="group" aria-label="Language / ภาษา">
@@ -304,7 +314,18 @@ export function App({ repository, modules, initialModule }: {
 
         <main id="main-workspace" className="main-workspace">
           {error && <p role="alert" className="error-message">{error}</p>}
-          {page === 'architecture' && (
+          {page === 'architecture' && metadata.workspace === 'routing-lab' && <RoutingLab language={language} />}
+          {page === 'architecture' && metadata.workspace === 'switching-lab' && (
+            <Suspense fallback={<p role="status">{language === 'th' ? 'กำลังเปิด Switching Lab' : 'Opening Switching Lab'}</p>}>
+              <SwitchingLab language={language} />
+            </Suspense>
+          )}
+          {page === 'architecture' && metadata.workspace === 'data-center-lab' && (
+            <Suspense fallback={<p role="status">{language === 'th' ? 'กำลังเปิด Data Center Lab' : 'Opening Data Center Lab'}</p>}>
+              <DataCenterLab language={language} />
+            </Suspense>
+          )}
+          {page === 'architecture' && !metadata.workspace && (
             <>
               <div className="page-intro">
                 <div>
@@ -432,12 +453,12 @@ export function App({ repository, modules, initialModule }: {
               <div className="page-intro"><div><h1>Learning Dashboard</h1><p>Explore technology architecture, deployment and component relationships.</p></div></div>
               <div className="dashboard-modules">{modules.map(item => (
                 <article className="panel dashboard-card" key={item.id}>
-                  <div className="object-symbol tone-violet"><Icon name="headset" size={24} /></div>
+                  <div className="object-symbol tone-violet"><Icon name={item.workspace ? workspaceLabels[item.workspace].icon : 'headset'} size={24} /></div>
                   <p className="dashboard-category">{item.category}</p>
                   <h2>{item.name}</h2>
                   <p>{item.description}</p>
                   <p className="dashboard-release">{item.referenceDesign} · {item.release}</p>
-                  <button className="action-button" onClick={() => openModule(item.id)}>Explore architecture <Icon name="arrow" size={16} /></button>
+                  <button className="action-button" onClick={() => openModule(item.id)}>{item.workspace ? workspaceLabels[item.workspace].link : 'Explore architecture'} <Icon name="arrow" size={16} /></button>
                 </article>
               ))}</div>
             </>

@@ -1,12 +1,15 @@
 # Application architecture
 
-Milestone 1 is a local browser application. React owns navigation, theme, language preference and selection. Technology modules provide content, topology and authored diagram geometry through a local repository. The topology engine validates data and derives mappings without React. The SVG renderer consumes geometry and derived selection state.
+Network Atlas is a local browser application. React owns navigation, theme, language preference and selection. Technology modules provide content, topology and authored diagram geometry through a local repository. The topology engine validates data and derives mappings without React. The SVG renderer consumes geometry and derived selection state.
 
 ```mermaid
 flowchart LR
   App["React application"] --> Repository["Module repository interface"]
   Repository --> Registry["Local registry"]
   Registry --> Module["Cisco UCCE data and layouts"]
+  Registry --> Routing["Routing & Route Policy lab"]
+  Registry --> Switching["Switching & VLANs lab"]
+  Registry --> DataCenter["Data Center Networking lab"]
   Registry --> Validation["Topology validation"]
   App --> Selection["Topology selection"]
   App --> SVG["Shared SVG renderer"]
@@ -26,3 +29,21 @@ The application mounts the generic Call Flow player when a registered module sup
 The locale preference is stored in the browser alongside the theme. Modules can provide Thai educational copy keyed by component, connection, and scenario step IDs. English copy remains the fallback. Changing language updates displayed copy without changing topology identities or playback state.
 
 The shell owns font size and desktop sidebar visibility. A shared text scale applies to HTML controls and a constrained diagram text scale keeps labels within the authored SVG geometry. Both preferences persist in browser storage. Fullscreen uses the same font size control state inside the architecture workspace.
+
+## Routing lab
+
+The Routing & Route Policy module runs a React-free model of the shared IPv4 topology. It resolves directly attached static next hops or computes converged OSPF and EIGRP paths before tracing a packet through the installed routes. The lab renders the same calculated state in Route Learning, Packet Path and the before/after comparison.
+
+React-free BGP and route policy models supply the comparison rules, Route-map decision and selected forwarding result. BGP path selection and installation in the routing table are distinct, and IPv4 lookup applies longest-prefix matching to the installed table.
+
+## Switching lab
+
+Switching & VLANs registers a three-switch topology with VLAN 10 and 20. Its deterministic Frame Path model applies an allowed list at the SW2 trunk egress and can model a routing boundary at the two SW2 SVIs. The diagram, playback controls and before/after results use the same trace.
+
+## Data Center Networking
+
+The data center module maps each playback checkpoint to the same link and device identifiers in the logical and physical diagram. Its local model describes sample data-plane and control-plane paths and failure states. VXLAN traffic is illustrated across a routed fabric with a designated EVPN route reflector.
+
+Single Site shares one diagram for the separate EVPN advertisement and VXLAN data traces. The Multi-Site topology represents two site-local fabrics, two Border Gateways and a single interconnect. Its state model compares converged intra-site and inter-site traffic.
+
+The Nexus vPC operations model derives build checkpoints, peer command results and known-unicast sample paths for the troubleshooting exercises. The UI reveals the fault diagram after an answer or explicit reveal.
