@@ -1,0 +1,31 @@
+.access-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 0%, var(--accent-bg), transparent 65%), var(--bg);
+}
+.access-card {
+  width: min(100%, 420px);
+  padding: 30px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.access-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.access-brand strong { font-size: 21px; letter-spacing: -.4px; }
+.access-language { width: max-content; margin-bottom: 24px; }
+.access-card h1 { font-size: 24px; line-height: 1.35; margin-bottom: 8px; }
+.access-card > p { color: var(--soft); line-height: 1.6; font-size: 14px; }
+.access-form { display: grid; gap: 10px; margin-top: 25px; }
+.access-form label { font-size: 13px; font-weight: 650; }
+.access-form input {
+  width: 100%; padding: 11px 12px; border-radius: 8px;
+  border: 1px solid var(--border-strong); background: var(--surface-soft); color: var(--ink);
+}
+.access-form input[aria-invalid='true'] { border-color: var(--data-line); }
+.access-form button { margin-top: 5px; padding: 11px 14px; border-radius: 8px; border: 0; background: #5141be; color: white; font-weight: 650; }
+.access-form button:disabled { opacity: .65; }
+.access-error { font-size: 13px; color: var(--data-line); line-height: 1.5; }
+@media (max-width: 420px) { .access-card { padding: 24px; } .access-page { padding: 14px; } }

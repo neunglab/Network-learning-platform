@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a bilingual shared-password screen with remembered browser login and Logout for static hosting.
+
 - Added GitHub Pages deployment workflow for the static frontend, including locked installation, tests and production build.
 
 - Added a guided Nexus vPC build, initialization and traffic simulator with three troubleshooting cases and peer-specific command output.

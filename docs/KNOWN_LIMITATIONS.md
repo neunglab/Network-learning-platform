@@ -6,7 +6,7 @@
 - Layouts are authored per view. Use zoom and pan for detail on narrow screens. New components and connections require layout review in each relevant view.
 - Theme, language, font size and desktop sidebar preferences persist in the current browser across reloads. Architecture selection stays in memory while navigating within the app. Returning to Call Flow starts the lesson at step one.
 - Cisco reference links require internet access when opened. The app and diagrams use local data.
-- Call Flow is a deterministic sequence of educational steps. Protocol emulation, multi-service failure simulation, backend services, authentication and production integrations remain outside this implementation.
+- Call Flow is a deterministic sequence of educational steps. Protocol emulation, multi-service failure simulation, backend services, server-side authentication and production integrations remain outside this implementation.
 
 - Thai localization covers learning copy and related controls in Component Overview, Component details, and Call Flow. Core navigation, diagram labels and official Cisco reference titles use their original English terms.
 
@@ -23,3 +23,5 @@
 - VXLAN EVPN Multi-Site uses a single DCI path and one Border Gateway per site. DCI loss assumes healthy local fabrics, no alternate inter-site connectivity, and converged EVPN route withdrawal. The trace is for known unicast only.
 
 - The vPC build exercise uses fixed configuration checkpoints and illustrative known-unicast hashes. Troubleshooting output is abbreviated and simulated. The keepalive case is an initial bring-up failure, and the per-VLAN consistency example uses a non-MST lab.
+
+- The static password screen uses browser-side verification and a saved login marker. Both can be inspected or bypassed by a technically knowledgeable visitor. It requires HTTPS or localhost for Web Crypto verification. Public repository files and assets remain directly accessible.

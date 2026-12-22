@@ -47,3 +47,7 @@ The data center module maps each playback checkpoint to the same link and device
 Single Site shares one diagram for the separate EVPN advertisement and VXLAN data traces. The Multi-Site topology represents two site-local fabrics, two Border Gateways and a single interconnect. Its state model compares converged intra-site and inter-site traffic.
 
 The Nexus vPC operations model derives build checkpoints, peer command results and known-unicast sample paths for the troubleshooting exercises. The UI reveals the fault diagram after an answer or explicit reveal.
+
+## Static access screen
+
+The application shell mounts after a shared-password check succeeds. The access screen uses Web Crypto and keeps a versioned login marker in browser storage. Logout clears the marker and unmounts the application shell. The static hosting model exposes the frontend assets and does not enforce server-side access control.

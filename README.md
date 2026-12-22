@@ -66,6 +66,12 @@ The production build is written to `dist/`. Vite preview serves it locally. Deve
 
 Pinned versions are React and React DOM 19.3.1, TypeScript 5.9.3, Vite 8.4.2, Vite React plugin 6.3.1, and Vitest 5.1.2. The package manifest also pins the React type packages. HTML, CSS and inline SVG supply the interface and diagrams.
 
+## Static password screen
+
+Network Atlas opens with a shared-password form. A successful login is remembered in the current browser until **Logout** is selected. Logging out returns the app to the password screen and clears the saved login. The screen supports English and Thai.
+
+The verifier is derived using PBKDF2 through Web Crypto. Use HTTPS or localhost for password verification. The public frontend and its saved login marker are accessible to browser inspection, so this feature is a convenience gate for educational content. The public GitHub repository and static assets remain accessible.
+
 ## Deploy to GitHub Pages
 
 The repository includes a GitHub Actions workflow in `.github/workflows/deploy-pages.yml`. It installs the locked dependencies, runs the tests, builds the website and publishes `dist/` when `main` is pushed or the workflow is run manually.

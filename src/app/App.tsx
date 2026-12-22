@@ -106,8 +106,8 @@ function ModuleNotes({ module }: { module: ModuleDefinition }) {
   ))}</div>
 }
 
-export function App({ repository, modules, initialModule }: {
-  repository: ModuleRepository; modules: readonly ModuleMetadata[]; initialModule: ModuleDefinition
+export function App({ repository, modules, initialModule, onLogout }: {
+  onLogout(): void; repository: ModuleRepository; modules: readonly ModuleMetadata[]; initialModule: ModuleDefinition
 }) {
   const [module, setModule] = useState(initialModule)
   const [page, setPage] = useState<Page>('architecture')
@@ -308,6 +308,9 @@ export function App({ repository, modules, initialModule }: {
             <button className="theme-button" lang="en" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
               aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}>
               <Icon name={theme === 'light' ? 'sun' : 'moon'} size={17} /><span>{theme === 'light' ? 'Light mode' : 'Dark mode'}</span>
+            </button>
+            <button className="theme-button" onClick={onLogout} aria-label={language === 'th' ? 'ออกจากระบบ' : 'Logout'} title={language === 'th' ? 'ออกจากระบบ' : 'Logout'}>
+              <Icon name="logout" size={17} /><span>{language === 'th' ? 'ออกจากระบบ' : 'Logout'}</span>
             </button>
           </div>
         </header>

@@ -213,7 +213,7 @@ The platform will be developed incrementally.
 
 The implemented UCCE lessons cover one nine-step inbound call with Logical and Physical Mapping, six single-service failure timelines with call-phase impact, and symptom-led troubleshooting with simulated tool results. Routing & Route Policy, Switching & VLANs, and Data Center Networking are the authorized Milestone 4 modules.
 
-Static frontend publishing via GitHub Pages is authorized, with a workflow that tests and builds the application before publishing.
+Static frontend publishing via GitHub Pages is authorized, with a workflow that tests and builds the application before publishing. A client-side shared-password screen with a remembered browser login and logout is authorized as a convenience gate.
 
 Do not implement future milestones without explicit authorization.
 
@@ -1029,7 +1029,7 @@ Local Topology and Learning Data
 
 Do not introduce an actual backend during Milestone 1.
 
-Authentication, databases, Docker and backend cloud deployment remain future scope. Static frontend publishing via GitHub Pages is authorized.
+Server-side authentication, databases, Docker and backend cloud deployment remain future scope. Static frontend publishing via GitHub Pages is authorized.
 
 Do not assume that client-side JavaScript or TypeScript logic is protected from browser inspection.
 
@@ -1247,7 +1247,7 @@ Do not implement:
 - Additional technology modules beyond the authorized Milestone 4 labs.
 - Backend services.
 - Database.
-- Authentication.
+- Server-side authentication.
 - User management.
 - Learning progress tracking.
 - Backend cloud deployment.

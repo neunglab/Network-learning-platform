@@ -1,10 +1,11 @@
 import type { SVGProps } from 'react'
 import type { IconName } from '../core/topology/types'
 
-type InterfaceIcon = 'grid' | 'book' | 'diagram' | 'chevron' | 'up-right' | 'sun' | 'moon' | 'info' | 'close' | 'minus' | 'plus' | 'fit' | 'expand' | 'collapse' | 'menu' | 'search' | 'arrow' | 'link' | 'check' | 'pan' | 'sidebar' | 'play' | 'stop' | 'restart'
+type InterfaceIcon = 'grid' | 'book' | 'diagram' | 'chevron' | 'up-right' | 'sun' | 'moon' | 'info' | 'close' | 'minus' | 'plus' | 'fit' | 'expand' | 'collapse' | 'menu' | 'search' | 'arrow' | 'link' | 'check' | 'pan' | 'sidebar' | 'play' | 'stop' | 'restart' | 'logout'
 type Name = IconName | InterfaceIcon
 
 const paths: Record<Name, React.ReactNode> = {
+  logout: <path d="M10 4H5v16h5m4-12 4 4-4 4m-5-4h9"/>,
   route: <><circle cx="5" cy="6" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="18" cy="18" r="2"/><path d="M5 8v6a4 4 0 0 0 4 4h7M7 6h9"/></>,
   database: <><ellipse cx="12" cy="5" rx="7.5" ry="3"/><path d="M4.5 5v14c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V5M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></>,
   gateway: <><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 12h10m-7-3-3 3 3 3m4-6 3 3-3 3"/></>,
